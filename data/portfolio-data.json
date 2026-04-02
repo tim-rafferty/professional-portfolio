@@ -1,25 +1,22 @@
 {
   "meta": {
     "title": "Timothy Rafferty's Website",
-    "description": "Website showcasing DevOps, observability expertise, implementation engineering, and technical product leadership"
+    "description": "Website showcasing 15+ years of experience in Fintech and personal projects"
   },
   "personal": {
     "name": "Timothy Rafferty",
-    "location": "Iowa, USA",
+    "location": "United States",
     "avatar": "/timothy-profile.png",
     "email": "timothymichaelrafferty@gmail.com",
     "phone": "+1 (515) 559-4081",
-    "availableForWork": true,
     "badges": [
-      "DevOps Engineering",
+      "Feature Development",
       "Observability",
-      "Site Reliability",
-      "Implementation Engineering",
+      "Solution Delivery",
       "Certificate Management",
       "Technical Leadership",
       "API Integrations",
-      "Code Defect Remediation",
-      "Escalation Lead"
+      "Code Defect Remediation"
     ],
     "social": [
       {
@@ -40,12 +37,12 @@
     ]
   },
   "about": {
-    "bio": "Strategic technical leader with over 15 years of experience driving complex software integrations, implementing real-time observability solutions, and launching scalable, API-driven systems across fintech and SaaS environments. Proven expertise in roles spanning DevOps, implementation engineering, and technical product leadership. Passionate about delivering measurable impact through automation, rigorous testing, and strong cross-functional collaboration.",
+    "bio": "Technical lead with over 15 years of experience driving complex software integrations, implementing real-time observability solutions, and launching scalable, API-driven systems across fintech and SaaS environments. Proven expertise in delivering solutions, feature development, and technical product leadership.",
     "focus": [
       "Leading complex software integrations and API-driven systems",
       "Building real-time observability and monitoring solutions",
       "Product and workflow design for enterprise banking clients",
-      "Mentoring teams on advanced issue identification and data analysis techniques"
+      "Mentoring teams on advanced issue resolution and analysis techniques"
     ],
     "languages": [
       {
@@ -55,7 +52,7 @@
         "flag": "🇺🇸"
       }
     ],
-    "interests": ["DevOps", "Observability", "API Design", "Automation", "Technical Leadership", "Fintech", "SaaS"]
+    "interests": ["Solution Delivery", "Observability", "API Integrations", "Product Development", "Technical Leadership", "Fintech", "SaaS"]
   },
   "navigation": [
     {
@@ -80,15 +77,15 @@
       "title": "Strategic Deployment Lead",
       "company": "Blend",
       "period": "01/2021 – Present",
-      "description": "Technical lead for the entire Wells Fargo account, overseeing multiple lines of business including personal loans, credit cards, and home lending. Function as implementation engineer by designing, coding, and deploying solutions for mission-critical workflows. In parallel, I led full-cycle technical implementations and workflow design for clients such as apply.city.bank and apply.peoplefirst.com, including requirements gathering, solution architecture for deposit accounts and consumer lending, and integration of key services such as IDV, SSO, application webhooks, OLB enrollment, and banker workspace tools.",
+      "description": "Technical lead for the Wells Fargo account, overseeing multiple lines of business including personal loans, credit cards, and home lending. Functioning as technical lead by designing, coding, and deploying solutions for mission-critical workflows. In parallel, I led full-cycle technical implementations and workflow design for clients such as apply.city.bank and apply.peoplefirst.com, including requirements gathering, solution architecture for deposit accounts and consumer lending, and integration of key services such as IDV, document delivery, application webhooks, OLB enrollment, and banker workspace tools.",
       "achievements": [
         "Led the migration, design, and launch of Wells Fargo's personal lending platform (personal-loan.wf.com), processing almost 1,000,000+ applications monthly since launch and contributing to 10% increase in overall loan volume.",
-        "Designed, implemented, and launched the end-to-end workflow for People First Credit Union's deposit account and consumer lending products (apply.peoplefirst.com), increasing application volume and reducing submission time by up to 20%.",
-        "Migrated, designed, and launched City Bank Texas's deposit account products (apply.city.bank), integrating SSO, online banking (OLB) enrollment, document export, and identity verification (IDV) services.",
+        "Designed, implemented, and launched the end-to-end workflow for People First Credit Union's deposit account and consumer lending products (apply.peoplefirst.com), increasing application volume and reducing submission time.",
+        "Migrated, designed, and launched City Bank Texas's deposit account products (apply.city.bank), integrating document delivery, online banking (OLB) enrollment, and identity verification (IDV) services.",
         "Authored dozens of technical articles and knowledge base entries on monitoring, log investigation, certificate management, and API tooling, boosting team onboarding efficiency and supporting long-term operational enablement.",
-        "Developed hundreds of SIEM (Splunk, Datadog, Observe) alerts and constructed multiple dashboards, vastly improving issue detection and resolution by atleast 30%.",
-        "Created procedures for client certificates and managed end-to-end certificate lifecycle for 19 Wells Fargo assets, eliminating certificate-related outages.",
-        "Developed tailored Postman API collections for each client and project to support implementation efforts and ensure long-term data integrity during onboarding and future troubleshooting."
+        "Developed alerting and monitoring frameworks and constructed multiple dashboards (Splunk, Datadog, Observe), improving issue detection and time to resolution.",
+        "Created procedures for client certificates and managed the end-to-end certificate lifecycle for more than thirty assets (JWT, mTLS, SSL/TLS), eliminating certificate-related outages.",
+        "Developed tailored Postman API collections to support internal teams and ensure long-term data integrity during QA and future troubleshooting."
       ],
       "technologies": [
         "Splunk",
@@ -104,19 +101,18 @@
       ]
     },
     {
-      "title": "Systems Analyst IV",
+      "title": "System Operations Engineer",
       "company": "Wells Fargo",
       "period": "09/2015 – 07/2020",
-      "description": "Duties included site reliability monitoring, implementation engineering, and fraud detection specialist. Led the global launch of Wells Fargo's Online Mortgage Application and implemented strategies to ensure system integrity and uptime.",
+      "description": "Duties included site reliability monitoring, systems engineering, fraud detection, and product delivery. Led the global launch of Wells Fargo's Online Mortgage Application and implemented strategies to ensure system integrity and uptime.",
       "achievements": [
         "Led the global pilot and launch of Wells Fargo's Online Mortgage Application (lending.wf.com) in 2018, driving key innovations that improved operational efficiency, elevated the customer experience, and set the foundation for future digital lending initiatives.",
         "Designed and implemented real-time monitoring strategies using Splunk and AppDynamics, building 40+ custom alerts and 10+ dashboards to ensure visibility across mission-critical banking systems.",
         "Directed fraud monitoring efforts during Wells Fargo's 2016 fake accounts scandal, this included daily Splunk-based reporting along with data warehouse audits. Delivered actionable insights by analyzing structured and unstructured datasets using SQL, Teradata, and regex-based log parsing.",
         "Led incident response and root cause investigations by analyzing logs, XML, JSON, Oracle errors, and API payloads. Orchestrated cross-functional war rooms to rapidly triage and resolve production outages, minimizing system downtime and customer impact.",
-        "Led incident response and root cause investigations by analyzing logs, XML, JSON, Oracle errors, and API payloads. Orchestrated cross-functional war rooms to rapidly triage and resolve production outages, minimizing system downtime and customer impact.",
         "Authored comprehensive QA test scenarios and scripts, improving release quality and reducing post-production defects. Aligned testing efforts with business objectives by collaborating closely with engineering and product teams."
       ],
-      "technologies": ["Splunk", "SQL", "Teradata", "Oracle", "XML", "JSON", "API Integration"]
+      "technologies": ["Splunk", "SQL", "Teradata", "Python", "XML", "JSON", "API Integrations", "CI/CD"]
     },
     {
       "title": "System Administrator",
@@ -129,7 +125,7 @@
         "Automated routine tasks with custom PowerShell scripts driving operational efficiency.",
         "Coordinated enterprise-wide software upgrades, patching, and regression testing."
       ],
-      "technologies": ["PowerShell", "Windows Server", "IIS", "Infrastructure Management"]
+      "technologies": ["PowerShell", "Windows Server", "IIS", "OpenSSH", "Active Directory"]
     },
     {
       "title": "Systems Engineer",
@@ -142,7 +138,7 @@
         "Digitized and consolidated county records into centralized digital repositories.",
         "Transformed structured data formats using regular expressions and scripting."
       ],
-      "technologies": ["SQL Server", "XML", "JSON", "HTML", "Regex", "Database Migration"]
+      "technologies": ["SQL Server", "XML", "JSON", "VMware", "Regex", "Apache"]
     },
     {
       "title": "Business Systems Consultant",
@@ -180,7 +176,7 @@
       {
         "name": "CompTIA Security+",
         "issuer": "CompTIA",
-        "date": "2022",
+        "date": "2023",
         "logo": "/comptia-security-plus-logo.png"
       }
     ],
@@ -199,34 +195,73 @@
       }
     ],
     "skills": [
-      "DevOps Engineering",
-      "Implementation Engineering",
+      "Feature Development",
+      "Solution Delivery",
       "Technical Leadership",
-      "API Integration",
+      "API Integrations",
       "Observability",
-      "SIEM Expert",
       "Certificate Management",
-      "Incident Response",
-      "Database Migration"
+      "Product Design"
     ]
   },
-  "technicalSkills": {
-    "observability": ["Splunk", "Datadog", "AppDynamics", "Kibana", "Observe"],
-    "development": ["Python", "TypeScript", "JavaScript", "Velocity Script", "Regex", "SQL", "HTML", "JSON", "Golang"],
-    "infrastructure": ["Docker", "Kubernetes", "CI/CD", "GitHub", "Mulesoft", "API Gateway", "SFTP", "Webhooks"],
-    "tools": ["Postman", "Retool", "Zapier", "VS Code", "Cursor", "MABL", "Jira", "Confluence", "Mode"],
-    "security": ["X.509 Certificates", "SAML", "SSO", "OAuth", "Certificate Lifecycle Management"],
+"technicalSkills": {
+  "observability": [
+    "Splunk",
+    "Datadog",
+    "AppDynamics",
+    "Kibana",
+    "Observe"
+  ],
+  "programmingLanguages": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "Golang",
+    "SQL"
+  ],
+  "scriptingAndMarkup": [
+    "Velocity Script",
+    "Regex",
+    "HTML",
+    "JSON"
+  ],
+  "devOpsAndInfrastructure": [
+    "Docker",
+    "Kubernetes",
+    "CI/CD",
+    "GitHub"
+  ],
+  "apiAndIntegration": [
+    "Mulesoft",
+    "API Gateway",
+    "Webhooks",
+    "SFTP"
+  ],
+  "toolsAndPlatforms": [
+    "Postman",
+    "Retool",
+    "Zapier",
+    "VS Code",
+    "Cursor",
+    "Playwright",
+    "Jira",
+    "Confluence",
+    "Mode"
+  ],
+  "securityAndIdentity": [
+    "X.509 Certificates",
+    "SAML",
+    "SSO",
+    "OAuth",
+    "Certificate Lifecycle Management"
+  ],
     "softSkills": [
       "Technical Leadership",
-      "Mentorship",
-      "Clear Communication",
-      "Project & Time Management",
       "High Accountability",
       "Stakeholder Engagement",
       "Cross-functional Collaboration",
-      "Adaptability",
-      "Complex Problem Solving",
-      "Project Management"
+      "Technical Adaptability",
+      "Innovative Problem Solving"
     ]
   }
 }
