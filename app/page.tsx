@@ -12,6 +12,27 @@ import { CredentialsSection } from "@/components/credentials-section"
 import { getExperienceInfo, getTechnicalSkillsInfo, getReferencesInfo } from "@/lib/data"
 import P5Background from "@/components/p5-background";
 
+type TechnicalSkills = Record<string, string[]>
+
+const SKILL_SECTION_LABELS: Record<string, string> = {
+  observability: "Observability & Monitoring",
+  programmingLanguages: "Programming Languages",
+  scriptingAndMarkup: "Scripting & Markup",
+  devOpsAndInfrastructure: "DevOps & Infrastructure",
+  apiAndIntegration: "API & Integration",
+  toolsAndPlatforms: "Tools & Platforms",
+  securityAndIdentity: "Security & Identity",
+  softSkills: "Leadership & Soft Skills",
+}
+
+function titleFromKey(key: string) {
+  if (SKILL_SECTION_LABELS[key]) return SKILL_SECTION_LABELS[key]
+  return key
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
 
 const SkillTagComponent = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -44,7 +65,7 @@ const ReferenceCard = ({ reference }: { reference: any }) => {
 export default function Home() {
   const projects = getAllProjects()
   const experienceInfo = getExperienceInfo()
-  const technicalSkills = getTechnicalSkillsInfo()
+  const technicalSkills = getTechnicalSkillsInfo() as TechnicalSkills
   const references = getReferencesInfo()
 
   return (
@@ -105,71 +126,26 @@ export default function Home() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2">
-                    <AnimatedSection animation="slide-right" delay={100}>
-                      <div className="space-y-3">
-                        <h4 className="font-accent text-xl sm:text-xl font-bold text-white">Observability & Monitoring</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {technicalSkills.observability?.map((skill, index) => (
-                            <SkillTagComponent key={index}>{skill}</SkillTagComponent>
-                          ))}
-                        </div>
-                      </div>
-                    </AnimatedSection>
+                    {Object.entries(technicalSkills ?? {}).map(([categoryKey, skills], index) => {
+                      if (!Array.isArray(skills) || skills.length === 0) return null
+                      const animation = index % 2 === 0 ? "slide-right" : "slide-left"
+                      const delay = 100 * (index + 1)
 
-                    <AnimatedSection animation="slide-left" delay={200}>
-                      <div className="space-y-3">
-                        <h4 className="font-accent text-xl sm:text-xl font-bold text-white">Development</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {technicalSkills.development?.map((skill, index) => (
-                            <SkillTagComponent key={index}>{skill}</SkillTagComponent>
-                          ))}
-                        </div>
-                      </div>
-                    </AnimatedSection>
-
-                    <AnimatedSection animation="slide-right" delay={300}>
-                      <div className="space-y-3">
-                        <h4 className="font-accent text-xl sm:text-xl font-bold text-white">Infrastructure & DevOps</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {technicalSkills.infrastructure?.map((skill, index) => (
-                            <SkillTagComponent key={index}>{skill}</SkillTagComponent>
-                          ))}
-                        </div>
-                      </div>
-                    </AnimatedSection>
-
-                    <AnimatedSection animation="slide-left" delay={400}>
-                      <div className="space-y-3">
-                        <h4 className="font-accent text-xl sm:text-xl font-bold text-white">Tools & Platforms</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {technicalSkills.tools?.map((skill, index) => (
-                            <SkillTagComponent key={index}>{skill}</SkillTagComponent>
-                          ))}
-                        </div>
-                      </div>
-                    </AnimatedSection>
-
-                    <AnimatedSection animation="slide-right" delay={500}>
-                      <div className="space-y-3">
-                        <h4 className="font-accent text-xl sm:text-xl font-bold text-white">Security & Authentication</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {technicalSkills.security?.map((skill, index) => (
-                            <SkillTagComponent key={index}>{skill}</SkillTagComponent>
-                          ))}
-                        </div>
-                      </div>
-                    </AnimatedSection>
-
-                    <AnimatedSection animation="slide-left" delay={600}>
-                      <div className="space-y-3">
-                        <h4 className="font-accent text-xl sm:text-xl font-bold text-white">Leadership & Soft Skills</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {technicalSkills.softSkills?.map((skill, index) => (
-                            <SkillTagComponent key={index}>{skill}</SkillTagComponent>
-                          ))}
-                        </div>
-                      </div>
-                    </AnimatedSection>
+                      return (
+                        <AnimatedSection key={categoryKey} animation={animation} delay={delay}>
+                          <div className="space-y-3">
+                            <h4 className="font-accent text-xl sm:text-xl font-bold text-white">
+                              {titleFromKey(categoryKey)}
+                            </h4>
+                            <div className="flex flex-wrap gap-2">
+                              {skills.map((skill, skillIndex) => (
+                                <SkillTagComponent key={`${categoryKey}-${skillIndex}`}>{skill}</SkillTagComponent>
+                              ))}
+                            </div>
+                          </div>
+                        </AnimatedSection>
+                      )
+                    })}
                   </div>
                 </CardContent>
               </Card>
