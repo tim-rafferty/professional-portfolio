@@ -12,21 +12,22 @@ interface SocialLinksProps {
 
 export function SocialLinks({ socialLinks }: SocialLinksProps) {
   return (
-    <div className="flex justify-center gap-4 sm:gap-4 my-2 sm:my-3">
-      {socialLinks.map((link, index) => {
+    <ul className="flex flex-wrap gap-3">
+      {socialLinks.map((link) => {
         const IconComponent = LucideIcons[link.icon as keyof typeof LucideIcons] as React.ComponentType<any>
 
         return (
-          <a
-            key={index}
-            href={link.url}
-            className="w-10 h-10 sm:w-10 sm:h-10 text-white rounded-full bg-green-600/70 flex items-center justify-center hover:bg-pink-500 transition-colors"
-            aria-label={link.platform}
-          >
-            {IconComponent && <IconComponent className="w-4 h-4 sm:w-4 sm:h-4" />}
-          </a>
+          <li key={link.platform}>
+            <a
+              href={link.url}
+              className="flex items-center gap-2 border-4 border-paper px-4 py-2.5 font-bold lowercase leading-none text-paper hover:bg-paper hover:text-ink"
+            >
+              {IconComponent && <IconComponent className="h-4 w-4" aria-hidden="true" />}
+              {link.platform}
+            </a>
+          </li>
         )
       })}
-    </div>
+    </ul>
   )
 }

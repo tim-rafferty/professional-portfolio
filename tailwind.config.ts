@@ -20,14 +20,14 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        serif: ["var(--font-dm-serif-text)", "Georgia", "serif"],
-        display: ["var(--font-playfair-display)", "Georgia", "serif"],
-        body: ["var(--font-inter)", "system-ui", "sans-serif"],
-        heading: ["var(--font-dm-serif-text)", "Georgia", "serif"],
-        accent: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        sans: ["'Jost Variable'", "Futura", "'Century Gothic'", "system-ui", "sans-serif"],
       },
       colors: {
+        paper: "hsl(var(--paper))",
+        ink: "hsl(var(--ink))",
+        signal: "hsl(var(--signal))",
+        sun: "hsl(var(--sun))",
+        cobalt: "hsl(var(--cobalt))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

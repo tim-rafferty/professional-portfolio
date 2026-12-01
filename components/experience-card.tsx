@@ -1,9 +1,3 @@
-"use client"
-
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { CheckCircle } from "lucide-react"
-
 interface ExperienceCardProps {
   title: string
   company: string
@@ -11,6 +5,8 @@ interface ExperienceCardProps {
   description: string
   achievements: string[]
   technologies: string[]
+  /** Show the achievements expanded on first render. */
+  defaultOpen?: boolean
 }
 
 export function ExperienceCard({
@@ -20,55 +16,51 @@ export function ExperienceCard({
   description,
   achievements,
   technologies,
+  defaultOpen = false,
 }: ExperienceCardProps) {
   return (
-    <div className="relative">
-      <Card className="bg-zinc-900/50 border-zinc-400 backdrop-blur-sm">
-        <CardContent className="p-6">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-1">
-            <div className="flex-1">
-              <h4 className="font-accent text-lg text-shadow-lg font-black text-white mb-1">{title}</h4>
-              <p className="font-heading text-xl sm:text-xl text-zinc-200 font-bold mb-2">{company}</p>
-            </div>
-            <div className="bg-gradient-to-r from-fuchsia-700/50 to-indigo-600/90 text-white shadow-2xl border-zinc-400 font-extrabold hover:bg-zinc-600/50 text-xs px-3 py-1 rounded-full">
-              {period}
-            </div>
-          </div>
+    <article className="grid grid-cols-1 gap-x-8 gap-y-3 border-t-2 border-ink py-8 first:border-t-0 first:pt-0 md:grid-cols-9">
+      <p className="text-lg font-extrabold tabular-nums leading-tight md:col-span-2">{period}</p>
 
-          <p className="text-sm text-white mb-4 leading-relaxed">{description}</p>
+      <div className="md:col-span-7">
+        <h3 className="text-2xl sm:text-3xl">{title}</h3>
+        <p className="mt-2 flex items-center gap-2 text-lg font-semibold">
+          <span className="inline-block h-3 w-3 bg-signal" aria-hidden="true" />
+          {company}
+        </p>
 
-          {achievements && achievements.length > 0 && (
-            <div className="mb-4">
-              <h5 className="font-heading text-lg sm:text-lg font-bold text-white mb-3">Key Achievements</h5>
-              <div className="space-y-2">
-                {achievements.map((achievement, index) => (
-                  <div key={index} className="flex items-start">
-                    <CheckCircle className="w-4 h-4 text-green-400 mr-2 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-white leading-relaxed">{achievement}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+        <p className="mt-4 max-w-[68ch]">{description}</p>
 
-          {technologies && technologies.length > 0 && (
-            <div>
-              <h5 className="font-heading text-lg sm:text-lg font-bold text-white mb-3">Technologies & Skills</h5>
-              <div className="flex flex-wrap gap-2">
-                {technologies.map((tech, index) => (
-                  <Badge
-                    key={index}
-                    variant="secondary"
-                    className="bg-gradient-to-r from-purple-400/70 to-pink-500/70 text-white font-bold border-zinc-400 hover:bg-zinc-600/50"
-                  >
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
+        {achievements && achievements.length > 0 && (
+          <details className="group mt-5" open={defaultOpen}>
+            <summary className="inline-flex cursor-pointer list-none items-center gap-3 font-bold lowercase [&::-webkit-details-marker]:hidden">
+              <span
+                className="grid h-7 w-7 place-items-center bg-ink text-lg leading-none text-paper group-open:bg-signal"
+                aria-hidden="true"
+              >
+                <span className="group-open:hidden">+</span>
+                <span className="hidden group-open:inline">−</span>
+              </span>
+              Key achievements ({achievements.length})
+            </summary>
+            <ul className="square-list mt-4 max-w-[68ch] space-y-3">
+              {achievements.map((achievement, index) => (
+                <li key={index}>{achievement}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        {technologies && technologies.length > 0 && (
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies and skills">
+            {technologies.map((tech) => (
+              <li key={tech} className="chip">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
   )
 }

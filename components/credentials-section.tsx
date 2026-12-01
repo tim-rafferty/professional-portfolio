@@ -1,83 +1,54 @@
-"use client"
-
-import { Card, CardContent } from "@/components/ui/card"
-import { Award, GraduationCap } from "lucide-react"
 import Image from "next/image"
 import { getCredentialsInfo } from "@/lib/data"
+
+function CredentialItem({ logo, alt, title, detail }: { logo: string; alt: string; title: string; detail: string }) {
+  return (
+    <li className="flex items-center gap-4 border-ink p-5 [border-width:var(--rule)]">
+      <div className="relative h-16 w-16 shrink-0 bg-white">
+        <Image src={logo || "/placeholder.svg"} alt={alt} fill className="object-contain p-1" />
+      </div>
+      <div>
+        <p className="text-lg font-bold leading-tight">{title}</p>
+        <p className="text-base">{detail}</p>
+      </div>
+    </li>
+  )
+}
 
 export function CredentialsSection() {
   const credentials = getCredentialsInfo()
 
   return (
-    <Card className="bg-zinc-900/30 border-zinc-300 backdrop-blur-sm backdrop-invert">
-      <CardContent className="p-4 sm:p-6">
-        <div className="flex items-center mb-2 sm:mb-2">
-          <Award className="w-5 h-5 mr-2 text-white" />
-          <h3 className="font-super text-3xl sm:text-3xl font-bold text-white">Credentials</h3>
-        </div>
+    <div className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
+      <div>
+        <h3 className="mb-4 text-2xl">Certifications</h3>
+        <ul className="grid gap-4">
+          {credentials.certifications.map((cert) => (
+            <CredentialItem
+              key={cert.name}
+              logo={cert.logo}
+              alt={`${cert.name} logo`}
+              title={cert.name}
+              detail={`${cert.issuer}, ${cert.date}`}
+            />
+          ))}
+        </ul>
+      </div>
 
-        <div className="space-y-4">
-          {/* Professional Certifications */}
-          <div>
-            <div className="flex items-center mb-2">
-              <Award className="w-4 h-4 mr-2 text-white" />
-              <h4 className="font-accent text-xl sm:text-xl font-bold text-white">Professional Certifications</h4>
-            </div>
-            <div className="grid gap-4">
-              {credentials.certifications.map((cert, index) => (
-                <div
-                  key={index}
-                  className="bg-gradient-to-r from-zinc-900/80 to-zinc-900/70 flex items-center p-4 rounded-lg border border-zinc-400"
-                >
-                  <div className="relative w-12 h-12 mr-4 flex-shrink-0">
-                  <Image
-                    src={cert.logo || "/placeholder.svg"}
-                    alt={`${cert.name} logo`}
-                    fill
-                    className="object-contain"
-                  />
-                  </div>
-                  <div className="flex-1">
-                    <h5 className="text-sm font-bold text-white">{cert.name}</h5>
-                    <p className="text-xs text-white">
-                      {cert.issuer}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Education */}
-          <div>
-            <div className="flex items-center mb-2">
-              <GraduationCap className="w-4 h-4 mr-2 text-white" />
-              <h4 className="font-accent text-xl sm:text-xl font-bold text-white">Education</h4>
-            </div>
-            <div className="grid gap-4">
-              {credentials.education.map((edu, index) => (
-                <div
-                  key={index}
-                  className="bg-gradient-to-r from-zinc-900/80 to-zinc-900/70 flex items-center p-4 rounded-lg border border-zinc-400"
-                >
-                  <div className="relative w-12 h-12 mr-4 flex-shrink-0">
-                  <Image
-                    src={edu.logo || "/placeholder.svg"}
-                    alt={`${edu.institution} logo`}
-                    fill
-                    className="object-contain"
-                  />
-                  </div>
-                  <div className="flex-1">
-                    <h5 className="text-sm font-bold text-white">{edu.degree}</h5>
-                    <p className="text-xs text-white">{edu.institution}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+      <div className="md:col-span-2">
+        <h3 className="mb-4 text-2xl">Education</h3>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {credentials.education.map((edu) => (
+            <CredentialItem
+              key={edu.degree}
+              logo={edu.logo}
+              alt={`${edu.institution} logo`}
+              title={edu.degree}
+              detail={edu.institution}
+            />
+          ))}
+        </ul>
+      </div>
+    </div>
   )
 }

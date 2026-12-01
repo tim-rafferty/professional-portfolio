@@ -1,16 +1,18 @@
-import type React from "react"
-import { GlobeIcon, CodeIcon, BriefcaseIcon, QuoteIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { ProjectCard } from "@/components/project-card"
-import { getAllProjects } from "@/lib/data"
 import { ExperienceCard } from "@/components/experience-card"
 import { EnhancedScrollIndicator } from "@/components/enhanced-scroll-indicator"
-import { AnimatedSection } from "@/components/animated-section"
-import { EnhancedProfile } from "@/components/enhanced-profile"
 import { CredentialsSection } from "@/components/credentials-section"
-import { getExperienceInfo, getTechnicalSkillsInfo, getReferencesInfo } from "@/lib/data"
-import P5Background from "@/components/p5-background";
+import { PortfolioHeader } from "@/components/portfolio-header"
+import { HeroComposition } from "@/components/hero-composition"
+import { SiteFooter } from "@/components/site-footer"
+import {
+  getAllProjects,
+  getAboutInfo,
+  getExperienceInfo,
+  getPersonalInfo,
+  getReferencesInfo,
+  getTechnicalSkillsInfo,
+} from "@/lib/data"
 
 type TechnicalSkills = Record<string, string[]>
 
@@ -33,193 +35,197 @@ function titleFromKey(key: string) {
     .replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
+/* The three Bauhaus forms, plus a half circle, used as markers in the focus band. */
+const FOCUS_SHAPES = [
+  <rect key="square" width="28" height="28" className="fill-signal" />,
+  <circle key="circle" cx="14" cy="14" r="14" className="fill-cobalt" />,
+  <path key="triangle" d="M0 28 14 0l14 28z" className="fill-sun" />,
+  <path key="half" d="M0 28a14 14 0 0 1 28 0z" className="fill-paper" />,
+]
 
-const SkillTagComponent = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <div className="px-2 py-1 bg-zinc-800 rounded-full text-xs font-medium text-white border border-zinc-300">
-      {children}
-    </div>
-  )
-}
-
-const ReferenceCard = ({ reference }: { reference: any }) => {
-  return (
-    <Card className="bg-zinc-800/40 border-zinc-400 backdrop-blur-none h-full">
-      <CardContent className="p-3">
-        <div className="flex items-start gap-4">
-          <QuoteIcon className="w-6 h-6 text-white flex-shrink-0 mt-1" />
-          <div className="space-y-4">
-            <blockquote className="font-inter text-base sm:text-base text-white italic leading-relaxed">"{reference.quote}"</blockquote>
-            <div className="border-t border-zinc-300 pt-4">
-              <div className="font-heading text-white font-bold">{reference.name}</div>
-              <div className="font-accent text-lg sm:text-lg text-white">{reference.title}</div>
-              <div className="font-accent text-lg sm:text-lg text-rose-800">{reference.company}</div>
-            </div>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
+/* Reference blocks alternate between blue and yellow. */
+const REFERENCE_TONES = ["bg-cobalt text-white", "bg-sun text-ink"]
 
 export default function Home() {
+  const personal = getPersonalInfo()
+  const about = getAboutInfo()
   const projects = getAllProjects()
-  const experienceInfo = getExperienceInfo()
+  const experience = getExperienceInfo()
   const technicalSkills = getTechnicalSkillsInfo() as TechnicalSkills
   const references = getReferencesInfo()
 
+  const [firstName, ...restOfName] = personal.name.split(" ")
+  const currentRole = experience[0]
+
   return (
     <>
-      <P5Background />
-    <main className="min-h-screen text-white">
+      <PortfolioHeader />
 
-      <div className="relative z-10 container mx-auto p-3 sm:p-4 pt-4 sm:pt-6 pb-6 sm:pb-8">
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {/* Enhanced Profile Section */}
-          <div className="md:sticky md:top-4 self-start">
-            <AnimatedSection animation="slide-right">
-              <EnhancedProfile />
-            </AnimatedSection>
+      <main>
+        {/* Hero */}
+        <section className="frame grid grid-cols-1 items-center gap-x-10 gap-y-10 py-10 sm:py-14 lg:grid-cols-12 lg:py-16">
+          <div className="lg:col-span-7">
+            <h1 className="text-[clamp(3.5rem,11vw,10rem)] leading-[0.88] tracking-[-0.05em]">
+              {firstName}
+              <br />
+              {restOfName.join(" ")}
+            </h1>
+
+            {currentRole && (
+              <p className="mt-8 inline-block bg-ink px-3 py-1.5 text-lg font-bold lowercase leading-tight text-paper sm:text-xl">
+                {currentRole.title} at {currentRole.company}
+              </p>
+            )}
+
+            <p className="mt-6 max-w-[58ch] text-lg sm:text-xl">{about.bio}</p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${personal.email}`} className="btn btn-ink">
+                Email Tim
+              </a>
+              <a href="#projects" className="btn btn-paper">
+                See projects
+              </a>
+            </div>
           </div>
 
-          <div className="col-span-1 md:col-span-2 lg:col-span-3 space-y-4 sm:space-y-6">
-            {/* Experience Section - Expanded */}
-            <AnimatedSection animation="fade-up" id="experience">
-              <Card className="bg-zinc-900/20 border-2 border-zinc-300 backdrop-blur-sm backdrop-invert">
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex items-center mb-4 sm:mb-4">
-                    <BriefcaseIcon className="w-5 h-5 mr-2 text-white" />
-                    <h3 className="font-super text-3xl sm:text-3xl font-bold text-white">Experience</h3>
-                  </div>
+          <div className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[420px]">
+            <HeroComposition portrait={personal.avatar} name={personal.name} />
+          </div>
+        </section>
 
-                  <div className="space-y-6 sm:space-y-8">
-                    {experienceInfo.map((experience, index) => (
-                      <AnimatedSection key={index} animation="fade-up" delay={100 * (index + 1)}>
-                        <ExperienceCard
-                          title={experience.title}
-                          company={experience.company}
-                          period={experience.period}
-                          description={experience.description}
-                          achievements={experience.achievements}
-                          technologies={experience.technologies}
-                        />
-                      </AnimatedSection>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </AnimatedSection>
+        {/* Professional focus */}
+        <section aria-labelledby="focus-title" className="bg-ink text-paper">
+          <div className="frame py-12 sm:py-14">
+            <h2 id="focus-title" className="sr-only">
+              Professional focus
+            </h2>
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {about.focus.map((item, index) => (
+                <li key={index}>
+                  <svg viewBox="0 0 28 28" className="mb-4 h-7 w-7" aria-hidden="true">
+                    {FOCUS_SHAPES[index % FOCUS_SHAPES.length]}
+                  </svg>
+                  <p className="text-xl font-semibold leading-snug">{item}</p>
+                </li>
+              ))}
+            </ul>
 
-            {/* Credentials Section */}
-            <AnimatedSection animation="fade-up" id="credentials">
-              <CredentialsSection />
-            </AnimatedSection>
+            <ul
+              className="mt-10 flex flex-wrap gap-2 border-t-2 border-paper/40 pt-6"
+              aria-label="Areas of expertise"
+            >
+              {personal.badges.map((badge) => (
+                <li key={badge} className="border-2 border-paper px-2 py-0.5 text-sm font-medium leading-snug">
+                  {badge}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-            {/* Skills Section */}
-            <AnimatedSection animation="fade-up" id="skills">
-              <Card className="bg-zinc-900/30 border-zinc-300 backdrop-blur-sm backdrop-invert">
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex items-center mb-4">
-                    <CodeIcon className="w-5 h-5 mr-2 text-white" />
-                    <h3 className="font-super text-3xl sm:text-3xl font-bold text-white">Technical Skills</h3>
-                  </div>
+        {/* Experience */}
+        <section id="experience" className="band border-t-0">
+          <div className="band-grid">
+            <h2 className="band-title">Experience</h2>
+            <div className="band-body">
+              {experience.map((job, index) => (
+                <ExperienceCard
+                  key={`${job.company}-${job.period}`}
+                  title={job.title}
+                  company={job.company}
+                  period={job.period}
+                  description={job.description}
+                  achievements={job.achievements}
+                  technologies={job.technologies}
+                  defaultOpen={index === 0}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2">
-                    {Object.entries(technicalSkills ?? {}).map(([categoryKey, skills], index) => {
-                      if (!Array.isArray(skills) || skills.length === 0) return null
-                      const animation = index % 2 === 0 ? "slide-right" : "slide-left"
-                      const delay = 100 * (index + 1)
+        {/* Skills */}
+        <section id="skills" className="band">
+          <div className="band-grid">
+            <h2 className="band-title">Technical skills</h2>
+            <div className="band-body">
+              <div className="grid grid-cols-1 border-l-4 border-t-4 border-ink sm:grid-cols-2 xl:grid-cols-4">
+                {Object.entries(technicalSkills ?? {}).map(([categoryKey, skills]) => {
+                  if (!Array.isArray(skills) || skills.length === 0) return null
 
-                      return (
-                        <AnimatedSection key={categoryKey} animation={animation} delay={delay}>
-                          <div className="space-y-3">
-                            <h4 className="font-accent text-xl sm:text-xl font-bold text-white">
-                              {titleFromKey(categoryKey)}
-                            </h4>
-                            <div className="flex flex-wrap gap-2">
-                              {skills.map((skill, skillIndex) => (
-                                <SkillTagComponent key={`${categoryKey}-${skillIndex}`}>{skill}</SkillTagComponent>
-                              ))}
-                            </div>
-                          </div>
-                        </AnimatedSection>
-                      )
-                    })}
-                  </div>
-                </CardContent>
-              </Card>
-            </AnimatedSection>
-
-            {/* References Section */}
-            <AnimatedSection animation="fade-up" id="references">
-              <Card className="bg-zinc-900/30 border-2 border-zinc-300 backdrop-blur-sm backdrop-invert">
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex items-center mb-4 sm:mb-6">
-                    <QuoteIcon className="w-5 h-5 mr-2 text-white" />
-                    <h3 className="font-super text-3xl sm:text-3xl font-bold text-white">References</h3>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                    {references.map((reference, index) => (
-                      <AnimatedSection key={index} animation="fade-up" delay={100 * (index + 1)}>
-                        <ReferenceCard reference={reference} />
-                      </AnimatedSection>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </AnimatedSection>
-
-            {/* Projects Section */}
-            <AnimatedSection animation="fade-up" id="projects">
-              <Card className="bg-zinc-900/30 border-2 border-zinc-300 backdrop-blur-sm backdrop-invert">
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex items-center justify-between mb-4 sm:mb-6">
-                    <div className="flex items-center">
-                      <GlobeIcon className="w-5 h-5 mr-2 text-white" />
-                      <h3 className="font-super text-3xl sm:text-3xl font-bold text-white">Recent Projects</h3>
+                  return (
+                    <div key={categoryKey} className="border-b-4 border-r-4 border-ink p-5">
+                      <h3 className="mb-3 text-xl normal-case leading-tight tracking-tight">
+                        {titleFromKey(categoryKey)}
+                      </h3>
+                      <ul className="space-y-1">
+                        {skills.map((skill) => (
+                          <li key={skill}>{skill}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-xs sm:text-sm px-2 sm:px-3 text-white hover:text-white"
-                    >
-                      View All
-                    </Button>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-                    {projects.map((project, index) => (
-                      <AnimatedSection key={project.id} animation="zoom-in" delay={100 * (index + 1)}>
-                        <ProjectCard
-                          title={project.title}
-                          category={project.category}
-                          image={project.thumbnailImage}
-                          slug={project.slug}
-                        />
-                      </AnimatedSection>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </AnimatedSection>
+                  )
+                })}
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* Footer */}
-        <AnimatedSection
-          animation="fade-in"
-          delay={500}
-          className="mt-8 sm:mt-12 py-4 sm:py-6 text-center text-xs sm:text-sm text-white"
-        >
-          <p>© {new Date().getFullYear()} Timothy Rafferty</p>
-        </AnimatedSection>
-      </div>
+        {/* Credentials */}
+        <section id="credentials" className="band">
+          <div className="band-grid">
+            <h2 className="band-title">Credentials</h2>
+            <div className="band-body">
+              <CredentialsSection />
+            </div>
+          </div>
+        </section>
 
-      {/* Scroll to Top Button */}
+        {/* References */}
+        <section id="references" className="band">
+          <div className="band-grid">
+            <h2 className="band-title">References</h2>
+            <div className="band-body grid grid-cols-1 gap-6 md:grid-cols-2">
+              {references.map((reference, index) => (
+                <figure
+                  key={reference.name}
+                  className={`flex flex-col justify-between gap-8 p-6 sm:p-8 ${REFERENCE_TONES[index % REFERENCE_TONES.length]}`}
+                >
+                  <blockquote className="text-xl font-medium leading-snug">“{reference.quote}”</blockquote>
+                  <figcaption className="border-t-4 border-current pt-4">
+                    <p className="text-xl font-extrabold leading-tight">{reference.name}</p>
+                    <p>
+                      {reference.title}, {reference.company}
+                    </p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Projects */}
+        <section id="projects" className="band">
+          <div className="band-grid">
+            <h2 className="band-title">Recent projects</h2>
+            <div className="band-body grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {projects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  title={project.title}
+                  category={project.category}
+                  image={project.thumbnailImage}
+                  slug={project.slug}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
       <EnhancedScrollIndicator />
-    </main>
     </>
   )
 }

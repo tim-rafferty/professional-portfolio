@@ -18,4 +18,10 @@ Designed this site to be easily customizable through a JSON data file, still wor
 - TypeScript: Component code
 - ShadCN UI: Design and UI
 - Lucide Icons: Icons
-- p5js: Background draws generative art with p5js
+- Jost (via @fontsource-variable/jost): the single typeface, self-hosted
+
+**Design**
+
+Bauhaus-inspired: paper and ink plus red, yellow and blue; red square, blue circle, yellow triangle; lowercase geometric headings; heavy rules, no radius, shadows or gradients. Colours and rules are tokens at the top of `app/globals.css` (`--paper`, `--ink`, `--signal`, `--sun`, `--cobalt`, `--rule`). The hero artwork is `components/hero-composition.tsx`.
+
+The earlier p5js background (`components/sketch.tsx`, `components/p5-background.tsx`) is still in the repo but no longer mounted.

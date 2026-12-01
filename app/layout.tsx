@@ -1,35 +1,10 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, DM_Serif_Text, Playfair_Display, Outfit } from "next/font/google"
+import "@fontsource-variable/jost"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { AnimationProvider } from "@/contexts/animation-context"
 import { Toaster } from "@/components/ui/toaster"
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-})
-
-const dmSerifText = DM_Serif_Text({
-  weight: ["400"],
-  subsets: ["latin"],
-  variable: "--font-dm-serif-text",
-  display: "swap",
-})
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair-display",
-  display: "swap",
-})
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-})
 
 export const metadata: Metadata = {
   title: "Timothy Rafferty",
@@ -72,10 +47,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} ${dmSerifText.variable} ${playfairDisplay.variable} ${outfit.variable} antialiased`}
-      >
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
           <AnimationProvider>
             {children}
             <Toaster />

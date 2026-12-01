@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Card } from "@/components/ui/card"
+import { imageFit } from "@/lib/utils"
 
 interface ProjectCardProps {
   title: string
@@ -11,22 +11,22 @@ interface ProjectCardProps {
 
 export function ProjectCard({ title, category, image, slug }: ProjectCardProps) {
   return (
-    <Link href={`/projects/${slug}`} className="block h-full">
-      <Card className="bg-zinc-800/50 border-zinc-300 overflow-hidden group hover:border-cyan-500/50 transition-all h-full">
-        <div className="relative h-40 sm:h-48 w-full overflow-hidden">
+    <Link
+      href={`/projects/${slug}`}
+      className="group flex h-full flex-col border-ink bg-paper transition-transform [border-width:var(--rule)] hover:-translate-x-1 hover:-translate-y-1 hover:[box-shadow:8px_8px_0_hsl(var(--ink))] motion-reduce:transform-none"
+    >
+      <div className="relative aspect-[4/3] w-full overflow-hidden border-b-4 border-ink bg-white">
         <Image
           src={image || "/placeholder.svg?height=192&width=300&text=Project+Image"}
-          alt={title}
+          alt=""
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className={imageFit(image)}
         />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-          <div className="absolute bottom-0 left-0 p-3 sm:p-4">
-            <div className="text-sm sm:text-sm text-emerald-300 font-bold mb-1">{category}</div>
-            <h3 className="font-bold text-base sm:text-base">{title}</h3>
-          </div>
-        </div>
-      </Card>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-4 group-hover:bg-sun">
+        <p className="text-sm font-semibold">{category}</p>
+        <h3 className="text-xl normal-case leading-tight tracking-tight">{title}</h3>
+      </div>
     </Link>
   )
 }

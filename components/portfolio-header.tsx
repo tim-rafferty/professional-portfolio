@@ -1,33 +1,38 @@
-"use client"
+import Link from "next/link"
 
-import { useState, useEffect } from "react"
+const NAV = [
+  { label: "experience", href: "/#experience" },
+  { label: "skills", href: "/#skills" },
+  { label: "credentials", href: "/#credentials" },
+  { label: "references", href: "/#references" },
+  { label: "projects", href: "/#projects" },
+  { label: "contact", href: "/#contact" },
+]
 
 export function PortfolioHeader() {
-  const [isScrolled, setIsScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-black/90 backdrop-blur-md border-b border-zinc-800/50" : "bg-transparent"
-      }`}
-    >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Empty left side - removed name/title */}
-          <div></div>
-
-          {/* Empty right side - removed navigation */}
-          <div></div>
-        </div>
+    <header className="sticky top-0 z-40 border-b-4 border-ink bg-paper">
+      <div className="frame flex h-14 items-stretch justify-between gap-6">
+        <Link href="/" className="flex shrink-0 items-center gap-3 text-lg font-extrabold lowercase tracking-tight">
+          {/* red square, blue circle, yellow triangle */}
+          <svg viewBox="0 0 54 16" className="h-4 w-auto" aria-hidden="true">
+            <rect width="16" height="16" className="fill-signal" />
+            <circle cx="27" cy="8" r="8" className="fill-cobalt" />
+            <path d="M38 16 46 0l8 16z" className="fill-sun" />
+          </svg>
+          Timothy Rafferty
+        </Link>
+        <nav aria-label="Sections" className="-mr-5 flex items-stretch overflow-x-auto sm:mr-0">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex items-center whitespace-nowrap px-3 text-base font-semibold hover:bg-ink hover:text-paper"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </header>
   )
